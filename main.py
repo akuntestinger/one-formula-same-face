@@ -13,6 +13,8 @@ CHECK pass=all else reroll: mole her-left; eye gap/shape; tooth gap; widow's pea
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-1000 characters of UTF-8.
+    assert 1 <= len(ENTRY) <= 1000
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
